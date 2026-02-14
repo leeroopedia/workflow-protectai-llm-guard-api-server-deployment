@@ -1,0 +1,15 @@
+services:
+  llm_guard_api:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./config/scanners.yml:/home/user/app/config/scanners.yml
+    environment:
+      - CONFIG_FILE=./config/scanners.yml
+      - APP_WORKERS=1
+      - LOG_LEVEL=INFO
+      - LOG_JSON=true
+      - LAZY_LOAD=true
